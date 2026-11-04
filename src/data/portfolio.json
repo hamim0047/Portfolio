@@ -1,0 +1,291 @@
+{
+  "about": "Hello! I'm Hamim, a Computer Science and Engineering student at United International University (4th year, 122 credits, CGPA 3.95). I enjoy building software, educational games, and tools that solve real problems. Java and full-stack development are my specialties, and I'm always exploring new technologies to expand my skill set and create impactful solutions.",
+  "skills": [
+    {
+      "title": "Languages & Core",
+      "items": [
+        "Python",
+        "Java",
+        "C",
+        "C++",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Full-Stack Development",
+      "items": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "MySQL"
+      ]
+    },
+    {
+      "title": "AI, Data Science & Research",
+      "items": [
+        "TensorFlow",
+        "PyTorch",
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "OpenCV",
+        "Hugging Face Transformers"
+      ]
+    },
+    {
+      "title": "Embedded, IoT & Tools",
+      "items": [
+        "ESP32",
+        "Sensors & IoT",
+        "WebSockets",
+        "Git & GitHub",
+        "REST APIs",
+        "JavaFX"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "CardiShirt",
+      "href": "https://github.com/hamim0047/CardiShirt",
+      "description": "Wearable health-monitoring system for real-time ECG, heart-rate sensing, fall detection, and connected patient monitoring using embedded sensors and live data streaming.",
+      "tags": [
+        "HealthTech",
+        "ESP32",
+        "IoT",
+        "WebSocket"
+      ],
+      "image": "/projects/cardishirt.jpg"
+    },
+    {
+      "title": "Shastho Shohay",
+      "href": "https://github.com/hamim0047/Shastho-Shohay",
+      "description": "Healthcare platform focused on making care services easier to discover, coordinate, and access through a user-friendly digital workflow.",
+      "tags": [
+        "Healthcare",
+        "Full-stack",
+        "Web"
+      ],
+      "image": "/projects/shastho-shohay.png"
+    },
+    {
+      "title": "Amar Sheba",
+      "href": "https://github.com/hamim0047/AMAR-SHEBA",
+      "description": "Autonomous medical-assistance rover designed to support healthcare-service automation and make routine assistance more accessible and efficient.",
+      "tags": [
+        "Robotics",
+        "Healthcare",
+        "Embedded"
+      ],
+      "image": "/projects/amar-sheba.png"
+    },
+    {
+      "title": "Code Hunter",
+      "href": "https://github.com/hamim0047/CodeHunter",
+      "description": "A 2D JavaFX game that combines treasure hunting with programming quizzes, multiplayer-oriented gameplay, and educational problem solving.",
+      "tags": [
+        "JavaFX",
+        "Java",
+        "Game Dev"
+      ],
+      "image": "/projects/code-hunter.jpg"
+    },
+    {
+      "title": "Smart Vision Stick",
+      "href": "https://github.com/hamim0047/SMART-VISION-STICK",
+      "description": "Assistive IoT device with obstacle detection, fall detection, water detection, GPS location tracking, and voice alerts for safer independent navigation.",
+      "tags": [
+        "ESP32",
+        "IoT",
+        "Assistive Tech"
+      ],
+      "image": "/projects/smart-vision-stick.webp"
+    },
+    {
+      "title": "UIU UniBOT",
+      "href": "https://github.com/hamim0047/UIU_UniBOT",
+      "description": "University-focused assistant bot built to make common student information and academic services easier to access through a conversational interface.",
+      "tags": [
+        "Bot",
+        "Automation",
+        "Student Tools"
+      ],
+      "image": "/projects/uiu-unibot.webp"
+    },
+    {
+      "title": "FAQ Chatbot",
+      "href": "https://github.com/hamim0047/CodeAlpha_tasks/tree/main/CodeAlpha_FAQChatbot",
+      "description": "NLP-based FAQ assistant that preprocesses user queries and matches them to relevant answers using text vectorization and similarity-based retrieval.",
+      "tags": [
+        "Python",
+        "NLP",
+        "Machine Learning"
+      ],
+      "image": "/projects/faq-chatbot.webp"
+    },
+    
+    {
+      "title": "Commune",
+      "href": "https://github.com/hamim0047/Commune",
+      "description": "Full-stack community platform featuring user profiles, communication, marketplace-style interactions, and community engagement tools.",
+      "tags": [
+        "Full-stack",
+        "Web"
+      ],
+      "image": "/projects/commune.webp"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Undergraduate Teaching Assistant — UIU",
+      "dates": "Aug 2025 — Present",
+      "type": "work",
+      "points": [
+        "Lead lab sessions on OOP, data structures, and foundational algorithms through hands-on exercises.",
+        "Review assignments, provide structured feedback, and help students improve debugging and code quality.",
+        "Support faculty with assessment preparation, rubrics, and problem-solving sessions."
+      ]
+    },
+    {
+      "title": "AI Intern — CodeAlpha",
+      "dates": "July 2026 — August 2026",
+      "type": "work",
+      "points": [
+        "Working in an AI-focused internship environment centered on practical AI and machine-learning problems.",
+        "Building experience with applied AI workflows, experimentation, and production-oriented problem solving."
+      ]
+    },
+    
+{
+  "title": "General Secretary — UIU Robotics Club",
+  "dates": "Oct 2025 — Present",
+  "type": "volunteer",
+  "points": [
+    "Promoted from Executive (Events) to General Secretary in October 2025.",
+    "Lead club operations, strategic planning, and coordination of robotics-related activities.",
+    "Oversee workshops, competitions, technical events, and organizational initiatives.",
+    "Coordinate executive members, volunteers, and stakeholders to support club activities."
+  ]
+},
+{
+  "title": "Executive (Events) — UIU Robotics Club",
+  "dates": "Sep 2024 — Sep 2025",
+  "type": "volunteer",
+  "points": [
+    "Planned and coordinated robotics workshops, competitions, and technical events.",
+    "Managed event logistics, stakeholder communication, and participant coordination.",
+    "Supported technical-community engagement through event operations and teamwork."
+  ]
+},
+{
+  "title": "Judge — World Robot Olympiad 2026",
+  "dates": "2026",
+  "type": "volunteer",
+  "points": [
+    "Served as a judge at the World Robot Olympiad 2026.",
+    "Evaluated student robotics projects and competition performances.",
+    "Supported fair assessment and the development of young robotics talent."
+  ]
+},
+{
+  "title": "Judge — Fibonacci International Robot & STEM Olympiad (FIRSO) 2026",
+  "dates": "2026",
+  "type": "volunteer",
+  "points": [
+    "Served as a judge at FIRSO 2026.",
+    "Assessed robotics and STEM competition entries against event criteria.",
+    "Encouraged innovation, problem-solving, and technical excellence among participants."
+  ]
+},
+{
+  "title": "Volunteer — World Robot Olympiad 2025 (Bangladesh Round)",
+  "dates": "2025",
+  "type": "volunteer",
+  "points": [
+    "Volunteered in the Bangladesh Round of the World Robot Olympiad 2025.",
+    "Assisted with competition coordination, participant support, and event operations.",
+    "Contributed to an organized and engaging robotics competition environment."
+  ]
+},
+{
+  "title": "Organizer — UIU CSE Project Show",
+  "dates": "Oct 2024 — Present",
+  "type": "volunteer",
+  "points": [
+    "Contributed to the organization and coordination of the UIU CSE Project Show.",
+    "Supported project exhibition logistics, participant coordination, and event execution.",
+    "Helped create opportunities for students to showcase technical projects and innovation."
+  ]
+},
+{
+  "title": "Executive — UIU Sports Club",
+  "dates": "Jan 2024 — Jan 2025",
+  "type": "volunteer",
+  "points": [
+    "Organized inter-department tournaments and coordinated event schedules and logistics.",
+    "Supported volunteer management, event communication, and operational planning."
+  ]
+}
+
+  ],
+  "achievements": [
+    {
+      "title": "3rd Place — Harvard Health Systems Innovation Lab AI Hackathon 2026 (Bangladesh Round)",
+      "description": "Secured 3rd place in the Harvard HSIL AI Hackathon Bangladesh Round with CardiShirt , an AI-powered smart wearable healthcare system designed for continuous cardiac monitoring and early risk detection.",
+      "tags": [
+        "Harvard HSIL",
+        "CardiShirt",
+        "AI Healthcare"
+      ]
+    },
+    {
+      "title": "Honorable Mention — Bangladesh Blockchain & AI Olympiad 2026 (AI Category)",
+      "description": "Received Honorable Mention in the AI category of the Bangladesh Blockchain and AI Olympiad 2026 with CardiShirt . The project was nominated to represent Bangladesh at the International Data Science Olympiad (IDSO) 2026 in Hong Kong.",
+      "tags": [
+        "BBAIO 2026",
+        "IDSO Hong Kong",
+        "CardiShirt"
+      ]
+    },
+    {
+      "title": "Global Nominee — NASA Space Apps Challenge 2025",
+      "description": "Achieved Global Nominee recognition at NASA Space Apps Challenge 2025 with an interactive farming simulation game developed using NASA datasets to promote data-driven agricultural awareness.",
+      "tags": [
+        "NASA Space Apps",
+        "Smart Farming",
+        "NASA Data"
+      ]
+    },
+    {
+      "title": "4th Runner-Up — Microprocessor & Microcontroller Category (UIU CSE Project Show)",
+      "description": "Achieved 4th Runner-Up position in the Microprocessor and Microcontroller category at UIU CSE Project Show with Amar Sheba , an IoT-based healthcare assistance system integrating embedded hardware and intelligent monitoring features.",
+      "tags": [
+        "Microcontroller",
+        "Amar Sheba",
+        "UIU CSE Project Show"
+      ]
+    },
+    {
+      "title": "1st Runner-Up — AOOP Category (Code Hunter)",
+      "description": "Awarded 1st Runner-Up at UIU CSE Project Show for Code Hunter , a JavaFX-based educational game combining programming challenges, gameplay mechanics, and object-oriented design principles.",
+      "tags": [
+        "UIU CSE Project Show",
+        "JavaFX",
+        "AOOP"
+      ]
+    },
+    {
+      "title": "7th Runner-Up — Systems Analysis & Design Lab (Healthcare Application)",
+      "description": "Secured 7th Runner-Up position at UIU CSE Project Show for a healthcare application developed with strong emphasis on system analysis, documentation, architecture design, and implementation.",
+      "tags": [
+        "UIU CSE Project Show",
+        "Healthcare",
+        "System Design"
+      ]
+    }
+  ]
+}
