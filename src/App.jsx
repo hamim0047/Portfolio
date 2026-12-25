@@ -492,6 +492,28 @@ function Hero() {
             <a href="#contact" className="button button-outline">
               Get in Touch
             </a>
+
+            <a
+              href="https://github.com/hamim0047"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-social-link"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <Github size={22} strokeWidth={1.8} />
+            </a>
+
+            <a
+              href="https://linkedin.com/in/muhammad-hamim-196466277/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-social-link"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <Linkedin size={22} strokeWidth={1.8} />
+            </a>
           </div>
 
           <div className="hero-bottom-line">
@@ -1056,6 +1078,12 @@ function Contact() {
       label: "LinkedIn",
       value: "Muhammad Hamim",
       href: "https://linkedin.com/in/muhammad-hamim-196466277/",
+    },
+    {
+      icon: Github,
+      label: "GitHub",
+      value: "View my repositories",
+      href: "https://github.com/YOUR_USERNAME",
     },
     {
       icon: Facebook,
