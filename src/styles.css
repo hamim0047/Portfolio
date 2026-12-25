@@ -6119,3 +6119,23 @@ footer {
         height: 38px;
     }
 }
+
+/* Mobile hero — text first, image second */
+
+@media (max-width: 768px) {
+    #home .hero-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 24px;
+    }
+
+    #home .hero-copy {
+        order: 1 !important;
+        width: 100%;
+    }
+
+    #home .hero-visual.editorial-poster {
+        order: 2 !important;
+        width: 100%;
+    }
+}
