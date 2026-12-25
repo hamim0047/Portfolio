@@ -1,3 +1,4 @@
+import React from "react";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -42,7 +43,6 @@ import {
   Monitor,
 } from "lucide-react";
 import data from "./data/portfolio.json";
-import TechBackground from "./components/TechBackground.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -132,22 +132,6 @@ function RoleTypewriter() {
       {role}
       <span className="role-caret" aria-hidden="true" />
     </span>
-  );
-}
-
-function ThemeToggle({ theme, onToggle, compact = false }) {
-  const isLight = theme === "light";
-  return (
-    <button
-      className={compact ? "theme-toggle theme-toggle-compact" : "theme-toggle"}
-      type="button"
-      onClick={onToggle}
-      aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
-      title={`Switch to ${isLight ? "dark" : "light"} mode`}
-    >
-      {isLight ? <Moon size={17} /> : <Sun size={17} />}
-      <span>{isLight ? "Dark" : "Light"} mode</span>
-    </button>
   );
 }
 
@@ -299,6 +283,23 @@ function TerminalLanding({ onEnter, theme, onToggleTheme }) {
   );
 }
 
+function ThemeToggle({ theme, onToggle, compact = false }) {
+  const isDark = theme === "dark";
+
+  return (
+    <button
+      className={`theme-toggle${compact ? " theme-toggle-compact" : ""}`}
+      type="button"
+      onClick={onToggle}
+      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      title={`Switch to ${isDark ? "light" : "dark"} mode`}
+    >
+      {isDark ? <Sun size={17} /> : <Moon size={17} />}
+      <span>{isDark ? "Light mode" : "Dark mode"}</span>
+    </button>
+  );
+}
+
 function Header({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
@@ -363,11 +364,12 @@ function Header({ theme, onToggleTheme }) {
           ))}
           <a
             className="nav-resume"
-            href="/hamim_resume.pdf"
-            download
+            href={`${import.meta.env.BASE_URL}hamim_resume.pdf`}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setOpen(false)}
           >
-            <ArrowDownToLine size={15} /> Resume
+            <ExternalLink size={15} /> Resume
           </a>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </nav>
@@ -376,115 +378,281 @@ function Header({ theme, onToggleTheme }) {
   );
 }
 
+const HERO_ROLES = [
+  "Research Assistant",
+  "AI Engineer",
+  "Undergraduate Teaching Assistant",
+  "Full-Stack Developer",
+  "HCI Researcher",
+  "UI/UX Designer",
+];
+
 function Hero() {
   const [avatarMissing, setAvatarMissing] = useState(false);
+  const [foregroundMissing, setForegroundMissing] = useState(false);
+  const [roleText, setRoleText] = useState(HERO_ROLES[0]);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion) return undefined;
+
+    let roleIndex = 0;
+    let characterIndex = HERO_ROLES[0].length;
+    let deleting = true;
+    let timer;
+
+    const typeNext = () => {
+      const currentRole = HERO_ROLES[roleIndex];
+
+      if (deleting) {
+        characterIndex = Math.max(0, characterIndex - 1);
+
+        setRoleText(currentRole.slice(0, characterIndex));
+
+        if (characterIndex === 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % HERO_ROLES.length;
+
+          timer = window.setTimeout(typeNext, 260);
+        } else {
+          timer = window.setTimeout(typeNext, 38);
+        }
+
+        return;
+      }
+
+      const nextRole = HERO_ROLES[roleIndex];
+
+      characterIndex = Math.min(nextRole.length, characterIndex + 1);
+
+      setRoleText(nextRole.slice(0, characterIndex));
+
+      if (characterIndex === nextRole.length) {
+        deleting = true;
+        timer = window.setTimeout(typeNext, 1750);
+      } else {
+        timer = window.setTimeout(typeNext, 78);
+      }
+    };
+
+    timer = window.setTimeout(typeNext, 1750);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <section id="home" className="hero-section">
+      {/* Hero metadata */}
+
+      <div className="hero-meta">
+        <span>
+          <i /> AVAILABLE FOR OPPORTUNITIES
+        </span>
+
+        <span>DHAKA / BANGLADESH</span>
+
+        <span>PORTFOLIO / MMXXVI</span>
+      </div>
+
       <div className="container hero-grid">
+        {/* LEFT SIDE */}
+
         <div className="hero-copy">
           <span className="hero-kicker">
-            <span className="status-pulse" /> Available for collaboration
+            SOFTWARE ENGINEER / AI & FULL-STACK
           </span>
-          <p className="greeting">Hello! Meet</p>
-          <h1>
-            Hamim<span className="hero-period">.</span>
-          </h1>
-          <div className="role-wrap">
-            <RoleTypewriter />
-          </div>
+
+          <h2 className="editorial-title">
+            Beyond
+            <br />
+            <em>algorithms,</em>
+            <br />
+            creating intelligence
+            <br />
+            that <em>matters</em>
+            <span>.</span>
+          </h2>
+
           <p className="hero-description">
-            I’m a Full-Stack Developer specializing in building scalable,
-            efficient, and visually appealing web solutions. My focus is on
-            crafting intuitive user experiences and writing clean, maintainable
-            code.
+            Computer Science and Engineering student at United International
+            University, passionate about Artificial Intelligence, Human-Computer
+            Interaction, and software engineering. Building intelligent,
+            scalable, and human-centered solutions through research, innovation,
+            and technology.
           </p>
+
           <div className="hero-actions">
             <a href="#projects" className="button button-primary">
-              View Projects <ArrowRight size={17} />
+              Explore Projects <ArrowRight size={17} />
             </a>
-            <a
-              href="/hamim_resume.pdf"
-              download
-              className="button button-outline"
-            >
-              <ArrowDownToLine size={17} /> Resume
+
+            <a href="#contact" className="button button-outline">
+              Get in Touch
             </a>
           </div>
-          <div className="socials">
-            {SOCIAL.map(({ label, url, Icon }) => (
-              <a
-                key={label}
-                href={url}
-                target={url.startsWith("https") ? "_blank" : undefined}
-                rel={
-                  url.startsWith("https") ? "noopener noreferrer" : undefined
-                }
-                aria-label={label}
-              >
-                <Icon size={19} />
-              </a>
-            ))}
-            <span className="social-caption">LET'S CONNECT</span>
+
+          <div className="hero-bottom-line">
+            <span>hamim2310047@bscse.uiu.ac.bd</span>
+            <span>Dhaka, Bangladesh</span>
           </div>
         </div>
-        <div className="hero-visual">
-          <div className="orbit orbit-one" aria-hidden="true" />
-          <div className="orbit orbit-two" aria-hidden="true" />
-          <div className="portrait-frame">
+
+        {/* RIGHT SIDE — HERO IMAGE */}
+
+        <div className="hero-visual editorial-poster">
+          {/* Layer 1: Original image */}
+
+          <div className="poster-image-wrap">
             <img
-              src={avatarMissing ? "/image-placeholder.svg" : "/image.jpg"}
-              alt="Hamim portrait (add your image.jpg to the public folder)"
+              className="poster-sketch-image"
+              src={avatarMissing ? "/image-placeholder.svg" : "/image.jpeg"}
+              alt="Hamim"
               onError={() => setAvatarMissing(true)}
             />
           </div>
-          <div className="floating-pill top-pill">
-            <Sparkles size={16} /> Build · Learn · Innovate
+
+          {/* Layer 2: Animated role text */}
+
+          <div className="poster-role-switcher" aria-label="Professional role">
+            <span className="poster-role-label" aria-hidden="true">
+              {roleText}
+
+              <span className="poster-role-caret" aria-hidden="true" />
+            </span>
           </div>
-          <a className="floating-pill bottom-pill" href="#contact">
-            <Mail size={16} /> Contact Me <ArrowRight size={15} />
-          </a>
+
+          {/* Layer 3: Foreground portrait */}
+
+          {!avatarMissing && !foregroundMissing && (
+            <img
+              className="poster-foreground"
+              src="/image-foreground.png"
+              alt=""
+              aria-hidden="true"
+              onError={() => setForegroundMissing(true)}
+            />
+          )}
         </div>
       </div>
-      <a className="scroll-cue" href="#about">
-        <span>SCROLL TO EXPLORE</span>
-        <span className="scroll-line" />
-      </a>
     </section>
   );
 }
 
+function SkillsMarquee() {
+  const base = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
+
+  const skillIcons = {
+    Python: `${base}/python/python-original.svg`,
+    Java: `${base}/java/java-original.svg`,
+    C: `${base}/c/c-original.svg`,
+    "C++": `${base}/cplusplus/cplusplus-original.svg`,
+    JavaScript: `${base}/javascript/javascript-original.svg`,
+
+    "React.js": `${base}/react/react-original.svg`,
+    "Node.js": `${base}/nodejs/nodejs-original.svg`,
+    "Express.js": `${base}/express/express-original.svg`,
+    HTML: `${base}/html5/html5-original.svg`,
+    CSS: `${base}/css3/css3-original.svg`,
+    "Tailwind CSS": `${base}/tailwindcss/tailwindcss-original.svg`,
+    MySQL: `${base}/mysql/mysql-original.svg`,
+
+    TensorFlow: `${base}/tensorflow/tensorflow-original.svg`,
+    PyTorch: `${base}/pytorch/pytorch-original.svg`,
+    "Scikit-learn": `${base}/scikitlearn/scikitlearn-original.svg`,
+    Pandas: `${base}/pandas/pandas-original.svg`,
+    NumPy: `${base}/numpy/numpy-original.svg`,
+    Matplotlib: `${base}/matplotlib/matplotlib-original.svg`,
+    OpenCV: `${base}/opencv/opencv-original.svg`,
+
+    "Hugging Face Transformers":
+      "https://huggingface.co/front/assets/huggingface_logo-noborder.svg",
+
+    ESP32: `${base}/embeddedc/embeddedc-original.svg`,
+    "Sensors & IoT": `${base}/arduino/arduino-original.svg`,
+    WebSockets: `${base}/socketio/socketio-original.svg`,
+    "Git & GitHub": `${base}/github/github-original.svg`,
+    "REST APIs": `${base}/postman/postman-original.svg`,
+    JavaFX: `${base}/java/java-original.svg`,
+  };
+
+  const skills = data.skills.flatMap((category) =>
+    category.items.map((name) => ({
+      name,
+      icon: skillIcons[name],
+    })),
+  );
+
+  return (
+    <section
+      className="skills-marquee"
+      aria-label="Technical skills and technologies"
+    >
+      <div className="marquee-window">
+        <div className="marquee-track">
+          {[0, 1].map((group) => (
+            <div
+              className="marquee-group"
+              key={group}
+              aria-hidden={group === 1}
+            >
+              {skills.map(({ name, icon }) => (
+                <div className="marquee-item" key={name}>
+                  {icon ? (
+                    <img
+                      src={icon}
+                      alt=""
+                      className="marquee-skill-icon"
+                      data-skill={name}
+                      width={30}
+                      height={30}
+                      draggable={false}
+                      onError={(e) => {
+                        e.currentTarget.style.visibility = "hidden";
+                      }}
+                    />
+                  ) : (
+                    <Code2 size={30} aria-hidden="true" />
+                  )}
+
+                  <span>{name}</span>
+
+                  <span className="marquee-separator" aria-hidden="true" />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function About() {
   const stats = [
     {
-      number: "3.99",
-      suffix: "/ 4.00",
-      label: "CGPA",
-      icon: GraduationCap,
-      featured: true,
-    },
-    {
-      number: "136",
-      suffix: "/ 138",
-      label: "Credits Completed",
-      icon: BookOpen,
-      featured: true,
-    },
-    {
       number: "15+",
-      suffix: "",
       label: "Projects Completed",
       icon: Code2,
     },
     {
       number: "2",
-      suffix: "",
       label: "Hardware Projects",
       icon: Cpu,
     },
+    {
+      number: "10+",
+      label: "Core Skills",
+      icon: Blocks,
+    },
+    {
+      number: "6+",
+      label: "Project Achievements",
+      icon: Trophy,
+    },
   ];
-
-  const creditProgress = (136 / 138) * 100;
 
   return (
     <section id="about" className="content-section section-reveal">
@@ -492,58 +660,40 @@ function About() {
         <SectionHeading
           Icon={UserRound}
           label="About Me"
-          subtitle="Academic excellence, technical expertise, and a passion for innovation"
+          subtitle="Research, technology, and human-centered innovation"
         />
 
         <div className="about-layout">
           <div className="surface about-text">
             <div className="academic-badge">
-              <GraduationCap size={17} />
-              ACADEMIC EXCELLENCE
+              <Cpu size={17} />
+              RESEARCH & INNOVATION
             </div>
 
             <h3 className="about-title">
               Passionate About Technology.
-              <span> Driven by Excellence.</span>
+              <span> Driven by Innovation.</span>
             </h3>
 
-            <p>{data.about}</p>
+            <p>
+              I am a Computer Science and Engineering undergraduate, Research
+              Assistant, and technology enthusiast passionate about developing
+              intelligent and human-centered solutions to real-world challenges.
+            </p>
 
-            <div className="academic-summary">
-              <div className="academic-summary-header">
-                <span>
-                  <GraduationCap size={17} />
-                  Academic Profile
-                </span>
-                <span className="academic-cgpa">3.99 / 4.00</span>
-              </div>
+            <p>
+              My research interests span Artificial Intelligence, Human-Computer
+              Interaction, Computer Vision, and AI-driven healthcare
+              technologies. I am particularly interested in bridging the gap
+              between advanced computational systems and meaningful human
+              experiences.
+            </p>
 
-              <div className="academic-summary-detail">
-                <span>Credit Completion</span>
-                <strong>136 / 138</strong>
-              </div>
-
-              <div
-                className="academic-progress-track"
-                role="progressbar"
-                aria-label="Degree credit completion"
-                aria-valuemin={0}
-                aria-valuemax={138}
-                aria-valuenow={136}
-              >
-                <div
-                  className="academic-progress-fill"
-                  style={{
-                    width: `${creditProgress}%`,
-                  }}
-                />
-              </div>
-
-              <div className="academic-progress-footer">
-                <span>{creditProgress.toFixed(2)}% Completed</span>
-                <span>2 Credits Remaining</span>
-              </div>
-            </div>
+            <p>
+              Alongside research, I work on full-stack development, intelligent
+              automation, IoT systems, and UI/UX design, transforming innovative
+              ideas into practical, accessible, and impactful digital solutions.
+            </p>
 
             <div className="about-highlights">
               <span>
@@ -559,20 +709,14 @@ function About() {
           </div>
 
           <div className="stats-grid">
-            {stats.map(({ number, suffix, label, icon: Icon, featured }) => (
-              <div
-                className={`surface stat-card ${
-                  featured ? "academic-stat" : ""
-                }`}
-                key={label}
-              >
+            {stats.map(({ number, label, icon: Icon }) => (
+              <div className="surface stat-card" key={label}>
                 <div className="stat-icon">
                   <Icon size={22} strokeWidth={1.9} />
                 </div>
 
                 <div className="stat-number">
                   <strong>{number}</strong>
-                  {suffix && <small>{suffix}</small>}
                 </div>
 
                 <span>{label}</span>
@@ -585,33 +729,89 @@ function About() {
   );
 }
 
-
 function Skills() {
+  const base = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
+
+  const skillIcons = {
+    Python: `${base}/python/python-original.svg`,
+    Java: `${base}/java/java-original.svg`,
+    C: `${base}/c/c-original.svg`,
+    "C++": `${base}/cplusplus/cplusplus-original.svg`,
+    JavaScript: `${base}/javascript/javascript-original.svg`,
+
+    "React.js": `${base}/react/react-original.svg`,
+    "Node.js": `${base}/nodejs/nodejs-original.svg`,
+    "Express.js": `${base}/express/express-original.svg`,
+    HTML: `${base}/html5/html5-original.svg`,
+    CSS: `${base}/css3/css3-original.svg`,
+    "Tailwind CSS": `${base}/tailwindcss/tailwindcss-original.svg`,
+    MySQL: `${base}/mysql/mysql-original.svg`,
+
+    TensorFlow: `${base}/tensorflow/tensorflow-original.svg`,
+    PyTorch: `${base}/pytorch/pytorch-original.svg`,
+    "Scikit-learn": `${base}/scikitlearn/scikitlearn-original.svg`,
+    Pandas: `${base}/pandas/pandas-original.svg`,
+    NumPy: `${base}/numpy/numpy-original.svg`,
+    Matplotlib: `${base}/matplotlib/matplotlib-original.svg`,
+    OpenCV: `${base}/opencv/opencv-original.svg`,
+
+    "Hugging Face Transformers":
+      "https://huggingface.co/front/assets/huggingface_logo-noborder.svg",
+
+    ESP32: `${base}/embeddedc/embeddedc-original.svg`,
+    "Sensors & IoT": `${base}/arduino/arduino-original.svg`,
+    WebSockets: `${base}/socketio/socketio-original.svg`,
+    "Git & GitHub": `${base}/github/github-original.svg`,
+    "REST APIs": `${base}/postman/postman-original.svg`,
+    JavaFX: `${base}/java/java-original.svg`,
+  };
+
+  const categoryIcons = [Code2, Blocks, BrainCircuit, Cpu];
+
   return (
     <section id="skills" className="content-section section-reveal">
       <div className="container">
         <SectionHeading
-          Icon={Wrench}
+          Icon={Code2}
           label="Skills & Technologies"
-          subtitle="Technologies and tools I use across software, AI and embedded projects"
+          subtitle="Technologies and tools I use across software, AI and embedded projects."
         />
+
         <div className="skills-grid">
           {data.skills.map((category, index) => {
-            const Icon = ICONS[index];
+            const Icon = categoryIcons[index] || Code2;
+
             return (
-              <article className="surface skill-card" key={category.title}>
-                <div className="skill-icon">
-                  <Icon size={22} />
+              <div className="surface skill-card" key={category.title}>
+                <div className="skill-category-icon">
+                  <Icon size={25} strokeWidth={1.8} />
                 </div>
-                <h3>{category.title}</h3>
-                <div className="tag-list">
-                  {category.items.map((item) => (
-                    <span className="tag" key={item}>
-                      {item}
-                    </span>
+
+                <h3 className="skill-category-title">{category.title}</h3>
+
+                <div className="skill-items">
+                  {category.items.map((skill) => (
+                    <div className="skill-tag" key={skill}>
+                      {skillIcons[skill] ? (
+                        <img
+                          src={skillIcons[skill]}
+                          alt=""
+                          className="skill-tech-icon"
+                          loading="lazy"
+                          draggable={false}
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                          }}
+                        />
+                      ) : (
+                        <Code2 size={19} />
+                      )}
+
+                      <span>{skill}</span>
+                    </div>
                   ))}
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>
@@ -682,7 +882,6 @@ function Projects() {
     </section>
   );
 }
-
 
 function Experience() {
   const workExperience = data.experience.filter(
@@ -779,7 +978,6 @@ function Experience() {
   );
 }
 
-
 function Achievements() {
   return (
     <section id="achievements" className="content-section section-reveal">
@@ -813,113 +1011,244 @@ function Achievements() {
     </section>
   );
 }
-
 function Contact() {
-  const [values, setValues] = useState({ name: "", email: "", message: "" });
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
   const update = (e) =>
-    setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
+    setValues((v) => ({
+      ...v,
+      [e.target.name]: e.target.value,
+    }));
+
   const send = (e) => {
     e.preventDefault();
+
     const { name, email, message } = values;
+
     const subject = encodeURIComponent(`Portfolio Message from ${name.trim()}`);
+
     const body = encodeURIComponent(
       `${message.trim()}\n\nFrom: ${name.trim()} (${email.trim()})`,
     );
+
     window.location.href = `mailto:hamim2310047@bscse.uiu.ac.bd?subject=${subject}&body=${body}`;
   };
+
+  const contactLinks = [
+    {
+      icon: Mail,
+      label: "Email",
+      value: "hamim2310047@bscse.uiu.ac.bd",
+      href: "mailto:hamim2310047@bscse.uiu.ac.bd",
+    },
+    {
+      icon: Phone,
+      label: "WhatsApp",
+      value: "+8801319817781",
+      href: "https://wa.me/8801319817781",
+    },
+    {
+      icon: Linkedin,
+      label: "LinkedIn",
+      value: "Muhammad Hamim",
+      href: "https://linkedin.com/in/muhammad-hamim-196466277/",
+    },
+    {
+      icon: Facebook,
+      label: "Facebook",
+      value: "Muhammad Hamim",
+      href: "https://www.facebook.com/muhammad.hamim.886006/",
+    },
+  ];
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      // Left-side contact information
+      gsap.from(".contact-info", {
+        x: -35,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "#contact .contact-grid",
+          start: "top 85%",
+          once: true,
+        },
+      });
+
+      // Right-side contact form
+      gsap.from(".contact-form", {
+        x: 35,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "#contact .contact-grid",
+          start: "top 85%",
+          once: true,
+        },
+      });
+
+      // Staggered social links
+      gsap.from(".contact-link-card", {
+        y: 20,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#contact .contact-links",
+          start: "top 90%",
+          once: true,
+        },
+      });
+
+      // Staggered form fields
+      gsap.from(".contact-field", {
+        y: 15,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#contact .contact-form",
+          start: "top 85%",
+          once: true,
+        },
+      });
+    }, "#contact");
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section id="contact" className="content-section section-reveal">
       <div className="container">
         <SectionHeading
           Icon={Mail}
           label="Contact"
-          subtitle="Let's get in touch"
+          subtitle="Great things start with a conversation."
         />
+
         <div className="contact-grid">
+          {/* Contact information */}
+
           <div className="contact-info">
-            <p className="eyebrow">
-              <span className="eyebrow-line" /> LET'S COLLABORATE
-            </p>
-            <h3>
+            <div className="contact-availability">
+              <span className="availability-dot" />
+              AVAILABLE FOR OPPORTUNITIES
+            </div>
+
+            <h3 className="contact-headline">
               Have an idea?
               <br />
               <span>Let's build it.</span>
             </h3>
-            <p>
-              Open to collaboration, internships, and project-based engagements.
+
+            <p className="contact-description">
+              I'm always open to meaningful conversations, research
+              collaborations, and exciting opportunities. Let's create something
+              impactful together.
             </p>
+
             <div className="contact-links">
-              <a href="mailto:hamim2310047@bscse.uiu.ac.bd">
-                <Mail size={19} />
-                <span>hamim2310047@bscse.uiu.ac.bd</span>
-                <ArrowRight size={16} />
-              </a>
-              <a
-                href="https://wa.me/8801319817781"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Phone size={19} />
-                <span>+8801319817781</span>
-                <ArrowRight size={16} />
-              </a>
-              <a
-                href="https://linkedin.com/in/muhammad-hamim-196466277/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Linkedin size={19} />
-                <span>Muhammad Hamim · LinkedIn</span>
-                <ArrowRight size={16} />
-              </a>
-              <a
-                href="https://www.facebook.com/muhammad.hamim.886006/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Facebook size={19} />
-                <span>Muhammad Hamim · Facebook</span>
-                <ArrowRight size={16} />
-              </a>
+              {contactLinks.map(({ icon: Icon, label, value, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("https") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="contact-link-card"
+                >
+                  <div className="contact-link-icon">
+                    <Icon size={20} strokeWidth={1.8} />
+                  </div>
+
+                  <div className="contact-link-details">
+                    <small>{label}</small>
+                    <strong>{value}</strong>
+                  </div>
+
+                  <ArrowRight size={18} className="contact-link-arrow" />
+                </a>
+              ))}
             </div>
           </div>
+
+          {/* Contact form */}
+
           <form className="surface contact-form" onSubmit={send}>
-            <h3>Send a Message</h3>
-            <p>This opens your email app with a prepared message.</p>
-            <label htmlFor="contact-name">Your Name</label>
-            <input
-              id="contact-name"
-              name="name"
-              value={values.name}
-              onChange={update}
-              required
-              placeholder="Your name"
-              autoComplete="name"
-            />
-            <label htmlFor="contact-email">Your Email</label>
-            <input
-              id="contact-email"
-              type="email"
-              name="email"
-              value={values.email}
-              onChange={update}
-              required
-              placeholder="you@example.com"
-              autoComplete="email"
-            />
-            <label htmlFor="contact-message">Your Message</label>
-            <textarea
-              id="contact-message"
-              rows="5"
-              name="message"
-              value={values.message}
-              onChange={update}
-              required
-              placeholder="Tell me about your project..."
-            />
-            <button className="button button-primary" type="submit">
-              Send Message <Send size={17} />
+            <div className="contact-form-icon">
+              <Send size={24} strokeWidth={1.8} />
+            </div>
+
+            <h3>Send a message.</h3>
+
+            <p>Tell me what you have in mind.</p>
+
+            <div className="contact-field">
+              <label htmlFor="contact-name">Your Name</label>
+
+              <input
+                id="contact-name"
+                name="name"
+                value={values.name}
+                onChange={update}
+                required
+                placeholder="John Doe"
+                autoComplete="name"
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-email">Your Email</label>
+
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                value={values.email}
+                onChange={update}
+                required
+                placeholder="you@example.com"
+                autoComplete="email"
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-message">Your Message</label>
+
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="5"
+                value={values.message}
+                onChange={update}
+                required
+                placeholder="Tell me about your idea..."
+              />
+            </div>
+
+            <button
+              className="button button-primary contact-submit"
+              type="submit"
+            >
+              Send Message
+              <Send size={18} />
             </button>
+
+            <div className="contact-form-note">
+              <Mail size={14} />
+              Opens your preferred email app
+            </div>
           </form>
         </div>
       </div>
@@ -929,7 +1258,10 @@ function Contact() {
 
 function App() {
   const appRef = useRef(null);
-  const [entered, setEntered] = useState(false);
+  const [entered, setEntered] = useState(true);
+  const [introMounted, setIntroMounted] = useState(true);
+  const [introVisible, setIntroVisible] = useState(true);
+  const [introText, setIntroText] = useState("");
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem("hamim-portfolio-theme");
@@ -944,8 +1276,55 @@ function App() {
     setTheme((current) => (current === "dark" ? "light" : "dark"));
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion) {
+      setIntroMounted(false);
+      setIntroVisible(false);
+      return undefined;
+    }
+
+    const name = "Hamim";
+    let index = 0;
+    let typeTimer;
+    let exitTimer;
+    let removeTimer;
+
+    const typeNext = () => {
+      index += 1;
+      setIntroText(name.slice(0, index));
+
+      if (index < name.length) {
+        typeTimer = window.setTimeout(typeNext, 145);
+      } else {
+        exitTimer = window.setTimeout(() => {
+          setIntroVisible(false);
+          removeTimer = window.setTimeout(() => {
+            setIntroMounted(false);
+          }, 750);
+        }, 750);
+      }
+    };
+
+    typeTimer = window.setTimeout(typeNext, 300);
+
+    return () => {
+      window.clearTimeout(typeTimer);
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    root.dataset.theme = theme;
+    root.classList.toggle("dark", theme === "dark");
+    root.classList.toggle("light", theme === "light");
+    root.style.colorScheme = theme;
+
     try {
       localStorage.setItem("hamim-portfolio-theme", theme);
     } catch {}
@@ -1010,42 +1389,91 @@ function App() {
 
   return (
     <div
-      className={entered ? "app" : "app terminal-active"}
+      className={`app ${theme}${entered ? "" : " terminal-active"}`}
       data-theme={theme}
       ref={appRef}
     >
-      <TechBackground theme={theme} />
-      {!entered ? (
-        <TerminalLanding
-          onEnter={enterPortfolio}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-        />
-      ) : (
-        <>
-          <Header theme={theme} onToggleTheme={toggleTheme} />
-          <main>
-            <Hero />
-            <About />
-            <Skills />
-            <Projects />
-            <Experience />
-            <Achievements />
-            <Contact />
-          </main>
-          <footer>
-            <div className="container footer-inner">
-              <a href="#home" className="logo">
-                <span>H</span>amim<span className="logo-dot">.</span>
-              </a>
-              <p>© {new Date().getFullYear()} Hamim. All rights reserved.</p>
-              <a href="#home" className="back-top">
-                Back to top ↑
-              </a>
-            </div>
-          </footer>
-        </>
+      <style>{`
+        .name-intro {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--bg, #171915);
+          color: var(--ink, #eeeee7);
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity .72s ease, visibility .72s ease;
+        }
+        .name-intro.is-visible {
+          opacity: 1;
+          visibility: visible;
+        }
+        .name-intro.is-leaving {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+        .name-intro-text {
+          font-family: var(--head, 'Manrope', sans-serif);
+          font-size: clamp(64px, 13vw, 150px);
+          line-height: 1;
+          font-weight: 800;
+          letter-spacing: -.09em;
+        }
+        .name-intro-caret {
+          display: inline-block;
+          width: 3px;
+          height: clamp(48px, 9vw, 112px);
+          margin-left: 12px;
+          background: var(--accent, #c4d2a0);
+          vertical-align: middle;
+          animation: nameBlink .8s steps(2, start) infinite;
+        }
+        @keyframes nameBlink { to { visibility: hidden; } }
+        @media (prefers-reduced-motion: reduce) {
+          .name-intro { display: none; }
+          .name-intro-caret { animation: none; }
+        }
+      `}</style>
+
+      {introMounted && (
+        <div
+          className={`name-intro${introVisible ? " is-visible" : " is-leaving"}`}
+          aria-label="Welcome to Hamim's portfolio"
+          aria-live="polite"
+        >
+          <span className="name-intro-text">{introText}</span>
+          <span className="name-intro-caret" aria-hidden="true" />
+        </div>
       )}
+
+      <>
+        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <main>
+          <Hero />
+          <SkillsMarquee />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Achievements />
+          <Contact />
+        </main>
+        <footer>
+          <div className="container footer-inner">
+            <a href="#home" className="logo">
+              <span>H</span>amim<span className="logo-dot">.</span>
+            </a>
+            <p>© {new Date().getFullYear()} Hamim. All rights reserved.</p>
+            <a href="#home" className="back-top">
+              Back to top ↑
+            </a>
+          </div>
+        </footer>
+      </>
     </div>
   );
 }
